@@ -1,0 +1,121 @@
+= View Guide =
+
+A set of utility functions is provided for working with Android views. This guide explains the available functions and demonstrates their usage.
+
+== Functions ==
+| **Function** | **Description** |
+| `hide()` | Sets the visibility of the view to `GONE`, hiding the view and not taking up space in the layout. |
+| `invisible()` | Sets the visibility of the view to `INVISIBLE`, making it invisible but still occupying space in the layout. |
+| `show()` | Sets the visibility of the view to `VISIBLE`, making it visible. |
+| `isVisible()` | Returns `true` if the view's visibility is set to `VISIBLE`, indicating that the view is currently visible. |
+| `toggleVisibility(gone: Boolean = true)` | Toggles the visibility of the view between `VISIBLE`, `INVISIBLE`, and `GONE`. |
+| `setOnSafeClickListener(debounceTimeMs: Long = 300L, onClick: (View) -> Unit)` | Sets a safe click listener for the view, preventing rapid consecutive clicks within a specified debounce time. |
+| `fadeIn(duration: Long = 300)` | Fades in the view by animating its alpha property from 0f to 1f. |
+| `fadeOut(duration: Long = 300)` | Fades out the view by animating its alpha property from 1f to 0f and sets the visibility to `GONE` when the animation ends. |
+| `disable()` | Disables the view by setting its `isEnabled` and `isClickable` properties to `false`. |
+| `enable()` | Enables the view by setting its `isEnabled` and `isClickable` properties to `true`. |
+| `setMargins(start: Int = marginStart, top: Int = marginTop, end: Int = marginEnd, bottom: Int = marginBottom)` | Sets the margins of the view using the provided values. |
+
+== Usage Examples ==
+
+=== Hiding and Showing Views ===
+
+To hide a view, use the `hide()` function:
+{{{
+view.hide()
+}}}
+
+To make a view invisible but still occupy space, use the `invisible()` function:
+{{{
+view.invisible()
+}}}
+
+To make a previously hidden or invisible view visible, use the `show()` function:
+{{{
+view.show()
+}}}
+
+=== Checking Visibility ===
+
+To check if a view is currently visible, use the `isVisible()` function:
+{{{
+if (view.isVisible()) {
+    // View is visible
+} else {
+    // View is hidden or invisible
+}
+}}}
+
+=== Toggling Visibility ===
+
+To toggle the visibility of a view between `VISIBLE`, `INVISIBLE`, and `GONE`, use the `toggleVisibility()` function:
+{{{
+view.toggleVisibility()
+}}}
+
+By default, the visibility will be set to `GONE` when toggling from `VISIBLE`. To set the visibility to `INVISIBLE` instead, pass `false` as the argument:
+{{{
+view.toggleVisibility(gone = false)
+}}}
+
+=== Handling Clicks ===
+
+To set a click listener for a view that prevents rapid consecutive clicks within a specified debounce time, use the `setOnSafeClickListener()` function:
+{{{
+view.setOnSafeClickListener {
+    // Handle the click event
+}
+}}}
+
+By default, the debounce time is set to 300 milliseconds. You can customize the debounce time by providing a different value:
+{{{
+view.setOnSafeClickListener(debounceTimeMs = 500L) {
+    // Handle the click event
+}
+}}}
+
+=== Animating Views ===
+
+To fade in a view with a specified duration, use the `fadeIn()` function:
+{{{
+view.fadeIn()
+}}}
+
+By default, the duration of the fade-in animation is set to 300 milliseconds. You can customize the duration by providing a different value:
+{{{
+view.fadeIn(duration = 500)
+}}}
+
+To fade out a view with a specified duration and hide it when the animation ends, use the `fadeOut()` function:
+{{{
+view.fadeOut()
+}}}
+
+By default, the duration of the fade-out animation is set to 300 milliseconds. You can customize the duration by providing a different value:
+{{{
+view.fadeOut(duration = 500)
+}}}
+
+=== Enabling and Disabling Views ===
+
+To disable a view, use the `disable()` function:
+{{{
+view.disable()
+}}}
+
+To enable a previously disabled view, use the `enable()` function:
+{{{
+view.enable()
+}}}
+
+=== Setting Margins ===
+
+To set the margins of a view, use the `setMargins()` function:
+{{{
+view.setMargins(start = 16, top = 8, end = 16, bottom = 8)
+}}}
+
+By default, the function uses the current margin values of the view. You can provide specific values for the margins by passing them as arguments:
+{{{
+view.setMargins(start = 32, top = 16, end = 32, bottom = 16)
+}}}
